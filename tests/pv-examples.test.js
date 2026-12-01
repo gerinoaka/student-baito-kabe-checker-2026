@@ -21,6 +21,7 @@ const NISA = logic('nisa-simulator/index.html', 'NISA');
 const SCHOLAR = logic('scholarship/index.html', 'SCHOLAR');
 const FURU = logic('furusato-calc/index.html', 'FURU');
 const GCLL = logic('gensen-checklist/index.html', 'GCL');
+const SKCL = logic('shinkoku-check/index.html', 'SKC');
 const ES = logic('es-word-counter/index.html', 'ES');
 
 let pass = 0, fail = 0;
@@ -53,7 +54,8 @@ const E = {
   sch: '例：第一種（無利子）300万円→標準' + sch.years + '年・月' + comma(sch.monthly) + '円',
   nisa5: '例：月5千円×10年・年3%の仮定→約' + NISA.fmtMan(nisa5.finalValue) + '万円（元本' + NISA.fmtMan(nisa5.principal) + '万円）',
   furu: '例：給与150万円・社会保険料0円→自己負担2,000円で済む寄附は約' + comma(FURU.calc({ salary: '1500000', shaho: '0', donation: '', kinro: false }).max.shown) + '円まで',
-  gcl: '例：2026年9月30日に退職→問い合わせの目安日' + GCLL.fmt(GCLL.nextMonthEnd(GCLL.parseDate('2026-09-30')))
+  gcl: '例：2026年9月30日に退職→問い合わせの目安日' + GCLL.fmt(GCLL.nextMonthEnd(GCLL.parseDate('2026-09-30'))),
+  skc: '例：2か所・給与計170万円（うち乙欄30万円・源泉9,189円）→' + SKCL.judge({ places: '2', pay: 1700000, unadj: 300000, other: null, withheld: 9189, social: null, student: false }).label
 };
 const CHIP = {
   tax: '例：年収' + man(1080000) + '万円→150万円まで約' + man(kabe.health.remain) + '万円',
