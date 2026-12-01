@@ -16,7 +16,7 @@ const attr = (h, re) => { const m = h.match(re); assert.ok(m, 'missing ' + re); 
 const ldBlocks = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 const TOOLS = ['index.html', 'kakemochi/index.html', 'shift-limit/index.html', 'living-cost-simulator/index.html', 'es-word-counter/index.html', 'nisa-simulator/index.html', 'scholarship/index.html'];
-const GUIDES = ['guides/150-wall-guide/index.html', 'guides/kakemochi-tax-guide/index.html', 'guides/es-star-method/index.html', 'guides/student-nisa-start/index.html', 'guides/nenmatsu-chosei-miss/index.html', 'guides/kokuho-150-cost/index.html', 'guides/baito-nisa-monthly/index.html', 'guides/gensen-choshu-hyo/index.html', 'guides/kinro-gakusei-kojo/index.html', 'guides/student-juminzei/index.html', 'guides/oya-kojo-daigakusei/index.html', 'guides/fuyo-kojo-shinkokusho/index.html', 'guides/gakusei-nofu-tokurei/index.html', 'guides/furusato-gakusei/index.html', 'guides/kanpu-shinkoku-sumaho/index.html', 'guides/gensen-todokanai/index.html', 'guides/furusato-onestop/index.html', 'guides/resort-baito-gakusei/index.html', 'guides/nencho-kinro-gakusei/index.html', 'guides/kakemochi-nencho/index.html'];
+const GUIDES = ['guides/150-wall-guide/index.html', 'guides/kakemochi-tax-guide/index.html', 'guides/es-star-method/index.html', 'guides/student-nisa-start/index.html', 'guides/nenmatsu-chosei-miss/index.html', 'guides/kokuho-150-cost/index.html', 'guides/baito-nisa-monthly/index.html', 'guides/gensen-choshu-hyo/index.html', 'guides/kinro-gakusei-kojo/index.html', 'guides/student-juminzei/index.html', 'guides/oya-kojo-daigakusei/index.html', 'guides/fuyo-kojo-shinkokusho/index.html', 'guides/gakusei-nofu-tokurei/index.html', 'guides/furusato-gakusei/index.html', 'guides/kanpu-shinkoku-sumaho/index.html', 'guides/gensen-todokanai/index.html', 'guides/furusato-onestop/index.html', 'guides/resort-baito-gakusei/index.html', 'guides/nencho-kinro-gakusei/index.html', 'guides/kakemochi-nencho/index.html', 'guides/nencho-kekka-kakunin/index.html'];
 const INFO = ['about/index.html', 'tools/index.html', 'privacy/index.html'];
 const ALL = TOOLS.concat(GUIDES, INFO);
 const rel = (p) => (p === 'index.html' ? '' : p.startsWith('guides/') ? '../../' : '../');
@@ -50,6 +50,7 @@ const META = {
   'guides/resort-baito-gakusei/index.html': ['リゾートバイトとは？学生が住み込みで働く前の確認点', '観光地で住み込みで働くリゾートバイトについて、寮費・食事・交通費、働く期間、派遣と紹介の違い、年収の壁との関係を整理しました。費用などは広告主の公式情報によります。広告（PR）を含みます。', 'kabe'],
   'guides/nencho-kinro-gakusei/index.html': ['年末調整で勤労学生控除を受けるには｜令和8年分の申告書の確認点', '2026年12月の年末調整で勤労学生控除を受けるために、令和8年分の扶養控除等申告書で確かめる欄、改正後の要件、書き忘れたときの出し方、確定申告にした場合のワンストップ特例の注意を国税庁の案内で整理しました。', 'kabe'],
   'guides/kakemochi-nencho/index.html': ['掛け持ちバイトの年末調整：どの勤務先で受けるか（令和8年分）', '掛け持ちバイトの学生向けに、年末調整を受けられるのは扶養控除等申告書を出した1か所だけであること、主たる給与と従たる給与（乙欄）、勤務先を移ったときの扱い、確定申告の要否を国税庁の案内で整理しました。', 'kakemochi'],
+  'guides/nencho-kekka-kakunin/index.html': ['年末調整の結果の確かめ方｜源泉徴収票で見る欄（令和8年分）', '令和8年分の年末調整が済んだら、源泉徴収票の「所得控除の額の合計額」「基礎控除の額」「勤労学生」欄で控除が入ったかを確かめる手順と、違っていたときの勤務先への相談・確定申告へのつなぎ方を整理しました。', 'kakemochi'],
   'about/index.html': ['運営者情報・計算方針・広告表記｜学生バイトお役立ちツール', '学生バイトお役立ちツールの運営者情報・計算方針・広告（PR）表記・免責をまとめたページです。数字は公式の一次情報を確認して作り、結果は目安として表示します。連絡先とプライバシーポリシーへのリンクもあります。', 'default'],
   'tools/index.html': ['学生向け無料ツール一覧｜バイトの税金・新生活・就活・奨学金', '年末調整・扶養・確定申告・還付の確認から、新生活の手取り、就活のES、奨学金の返済まで、学生向けの無料ツールと解説記事を目的別に一覧にしました。入力内容は送信されず、結果はすべて目安です。', 'default'],
   'privacy/index.html': ['プライバシーポリシー・外部送信先一覧｜学生バイトお役立ちツール', '当サイトのプライバシーポリシーです。入力内容は送信しません。Googleアナリティクスと広告配信のGoogle AdSense、広告計測のA8.net、Xシェア時のXへの送信について、送信先・情報・停止方法を説明します。', 'default'],
@@ -94,7 +95,7 @@ c('H01 privacy page', () => {
   assert.strictEqual(b[0]['@type'], 'WebPage'); assert.strictEqual(b[1]['@type'], 'BreadcrumbList');
   assert.strictEqual(ds(h), ds(rd('index.html')));
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 32); assert.ok(locs.includes(BASE + 'privacy/'));
+  assert.strictEqual(locs.length, 33); assert.ok(locs.includes(BASE + 'privacy/'));
   assert.ok(h.includes('.tw table.ext{min-width:640px}'));
   assert.ok(h.includes('<script src="../site-config.js" defer></script>\n</body>'));
 });
