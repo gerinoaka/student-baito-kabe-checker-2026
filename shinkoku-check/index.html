@@ -54,7 +54,7 @@
 </nav>
 <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>バイト・税金｜<wbr>大学生向け無料計算ツール・登録不要</span></p>
 <h1>確定申告が<wbr>要るかチェック<wbr>（掛け持ち学生・<wbr>令和8年分）</h1>
-<div class="band" role="note"><span>目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-01<br>※当サイトのツールにはプロモーション（PR）を含みます</span><a href="#legal" data-open="legal">免責</a></div>
+<div class="band" role="note"><span>目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-02<br>※当サイトのツールにはプロモーション（PR）を含みます</span><a href="#legal" data-open="legal">免責</a></div>
 <noscript><p class="warn">このツールはJavaScriptが必要です。有効にしてご利用ください。</p></noscript>
 </header>
 <main id="main">
@@ -82,6 +82,12 @@
 <div class="fld"><label class="l" for="social">社会保険料控除の額（円・空欄=0）<span class="tn">源泉徴収票の「社会保険料等の金額」の合計と、自分で払った国民年金保険料など</span></label>
 <div class="num num--sm"><input id="social" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 0" aria-describedby="e-social"><span class="unit">円</span></div>
 <p class="err" id="e-social" role="alert" hidden></p></div>
+<div class="fld"><label class="l" for="medical">医療費控除に使う医療費（円・空欄=0）<span class="tn">2026年中に自分や生計を一にする家族のために支払った医療費から、保険金などで補てんされる金額を引いた額</span></label>
+<div class="num num--sm"><input id="medical" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 0" aria-describedby="e-medical"><span class="unit">円</span></div>
+<p class="err" id="e-medical" role="alert" hidden></p></div>
+<div class="fld"><label class="l" for="donation">寄附金の合計（ふるさと納税など・円・空欄=0）<span class="tn">2026年中に国・自治体などへ支出した特定寄附金の合計。ふるさと納税の寄附額もここに入れます</span></label>
+<div class="num num--sm"><input id="donation" type="text" inputmode="numeric" autocomplete="off" placeholder="例: 0" aria-describedby="e-donation"><span class="unit">円</span></div>
+<p class="err" id="e-donation" role="alert" hidden></p></div>
 <label class="cb cb--sw"><input type="checkbox" id="student"><span>勤労学生控除を受ける（学校に在学し、勤労以外の所得が10万円以下）</span></label>
 </section>
 
@@ -93,7 +99,7 @@
 <p class="big" id="rBig"></p>
 <p class="hint" id="rSub"></p>
 <ol class="steps" id="rLines"></ol>
-<p class="confirm">申告義務は国税庁 No.1900 の要件で、税額は令和8年分の控除額で計算した目安です。医療費控除・寄附金控除（ふるさと納税）・生命保険料控除などは計算に入れていません。<a href="#basis" data-open="basisAcc">判定の前提</a></p>
+<p class="confirm">申告義務は国税庁 No.1900 の要件で、税額は令和8年分の控除額で計算した目安です。医療費控除と寄附金控除（ふるさと納税など）は、入力すると税額の目安に入れます。生命保険料控除・セルフメディケーション税制などは計算に入れていません。<a href="#basis" data-open="basisAcc">判定の前提</a></p>
 <p class="hint" id="nextLinks">掛け持ちのときにどこで年末調整を受けるかは<a href="../guides/kakemochi-nencho/">掛け持ちバイトの年末調整</a>、源泉徴収票で年末調整の結果を確かめる方法は<a href="../guides/nencho-kekka-kakunin/">年末調整の結果の確かめ方</a>、年の途中でバイトを辞めた人の年末調整は<a href="../guides/yameta-baito-nencho/">バイトを辞めた学生の年末調整</a>、スマホでの申告の流れは<a href="../guides/kanpu-shinkoku-sumaho/">スマホで還付申告をするやり方</a>にまとめています。</p>
 </div>
 </section>
@@ -109,8 +115,12 @@
 <li>対象は、給与の合計が219万1,000円未満で、課税される所得金額が195万円未満（税率5%）の人です。給与の全部が源泉徴収の対象になっている場合の判定で、No.1900 の1・4〜7（給与が2,000万円を超える人、源泉徴収義務のない人から給与を受けている人など）は判定していません。</li>
 <li>給与以外の所得には、収入から必要経費を引いた「所得金額」を入れます。上場株式の配当や特定口座（源泉徴収あり）の譲渡益で申告しないことを選んだものなど、No.1900 で合計額に含まれないとされている所得は入れません。</li>
 <li>11月30日以前に最後の給与を受けて年末調整を受けた人などは、年末調整に改正後の控除が入っていません（改正Q&amp;A Q1-3・Q7-1）。このツールは改正後の控除額で計算するため、源泉徴収税額が税額の目安より多ければ「還付申告ができる目安」と表示されます。</li>
+<li>医療費控除は、支払った医療費から保険金などで補てんされる金額を引き、さらに10万円（総所得金額等が200万円未満の人は総所得金額等の5%）を引いた額で、最高200万円です（国税庁 No.1120）。セルフメディケーション税制（医療費控除の特例）は、通常の医療費控除との選択になるため、このツールでは計算しません。</li>
+<li>寄附金控除は、その年に支出した特定寄附金の合計と、総所得金額等の40%のいずれか低い額から2,000円を引いた額です（国税庁 No.1150）。ふるさと納税の寄附もここに入ります。</li>
+<li>No.1900 の150万円の注では、医療費控除と寄附金控除は差し引く所得控除から除かれています。このツールでも、この2つは150万円の計算に入れず、税額の目安にだけ入れています。</li>
+<li>確定申告をすると、ふるさと納税のワンストップ特例の申請は無効になるため、特例を申請した分も含めて寄附金控除を申告します。ワンストップ特例を申請していない人が寄附金控除を受けるには、確定申告が必要です（国税庁 No.1155）。</li>
 <li>所得税だけの判定です。住民税の申告が必要かどうかは判定していません。</li>
-<li>確認先: 国税庁・e-Gov法令検索。<span class="nw">最終確認日 2026-12-01</span>。</li>
+<li>確認先: 国税庁・e-Gov法令検索。<span class="nw">最終確認日 2026-12-02</span>（医療費控除・寄附金控除の追加時）。</li>
 </ul>
 </section></details>
 <details class="acc"><summary><h2>よくある質問</h2></summary>
@@ -128,6 +138,9 @@
 <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1175.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1175「勤労学生控除」</a>（<span class="nw">確認日 2026-12-01</span>）</li>
 <li><a href="https://www.nta.go.jp/publication/pamph/gensen/2026kaisei.pdf" target="_blank" rel="noopener noreferrer">国税庁「令和8年4月 源泉所得税の改正のあらまし」（PDF）</a>（<span class="nw">確認日 2026-12-01</span>）</li>
 <li><a href="https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf" target="_blank" rel="noopener noreferrer">国税庁「令和8年度税制改正（所得税の基礎控除の引上げ等関係）Q&amp;A」（PDF）</a>（<span class="nw">確認日 2026-12-01</span>）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1120「医療費を支払ったとき（医療費控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1150.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1150「一定の寄附金を支払ったとき（寄附金控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1155「ふるさと納税（寄附金控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
 <li><a href="https://laws.e-gov.go.jp/law/340AC0000000033" target="_blank" rel="noopener noreferrer">e-Gov法令検索 所得税法（第121条）</a>（<span class="nw">確認日 2026-12-01</span>）</li>
 </ul>
 </section></details>
@@ -183,7 +196,9 @@ var SKC=(function(){
 // 申告義務: 国税庁 No.1900（令和8年4月1日現在法令等）の2・3と注＝所得税法第121条第1項（20万円・150万円）。確定申告をすれば還付される人は除く。
 // 税額の目安: 給与所得＝741,000円未満は0円、741,000円以上2,191,000円未満は収入−740,000円（改正Q&A Q3-1・令和8年分 年末調整のしかた）、
 //   基礎控除104万円（合計所得489万円以下・改正のあらまし）、勤労学生控除27万円（合計所得89万円以下・No.1175）、税率5%（課税所得1,949,000円まで・No.2260）、復興特別所得税2.1%。
-var K={KYUYO_ZERO_LT:741000,KYUYO_MINUS:740000,SCOPE_LT:2191000,BASIC:1040000,STUDENT:270000,STUDENT_MAX:890000,LIMIT20:200000,LIMIT150:1500000,T5_MAX:1949000,OTHER_MAX:3000000,MAX:100000000};
+// 医療費控除（No.1120）: (医療費−保険金などで補てんされる金額)−10万円（総所得金額等が200万円未満なら総所得金額等の5%）、最高200万円。セルフメディケーション税制は扱わない。
+// 寄附金控除（No.1150）: min(特定寄附金の合計, 総所得金額等の40%)−2,000円。医療費控除・寄附金控除は No.1900 の150万円の注では差し引かない。
+var K={KYUYO_ZERO_LT:741000,KYUYO_MINUS:740000,SCOPE_LT:2191000,BASIC:1040000,STUDENT:270000,STUDENT_MAX:890000,LIMIT20:200000,LIMIT150:1500000,T5_MAX:1949000,OTHER_MAX:3000000,MAX:100000000,MED_CAP:2000000,MED_FLOOR:100000,MED_SMALL_LT:2000000,DON_FLOOR:2000};
 var LABEL={required:'確定申告が必要な目安',refund:'還付申告ができる目安',none:'確定申告は不要の目安'};
 function isInt(n){return typeof n==='number'&&isFinite(n)&&Math.floor(n)===n;}
 function comma(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
@@ -194,7 +209,7 @@ function parseYen(s){
  t=t.replace(/[,，\s　]/g,'').replace(/円$/,'');
  if(t==='')return null;
  return /^\d+$/.test(t)?Number(t):NaN;}
-// o: {places:'1'|'2', pay, unadj, other, withheld, social（円の整数。other/withheld/social は null=0）, student:boolean}
+// o: {places:'1'|'2', pay, unadj, other, withheld, social, medical, donation（円の整数。other/withheld/social/medical/donation は null=0）, student:boolean}
 function judge(o){
  o=o||{};var errors=[];
  var places=(o.places==='1'||o.places==='2')?o.places:null;
@@ -210,6 +225,8 @@ function judge(o){
  var other=amt('other','給与以外の所得金額',true);
  var wh=amt('withheld','源泉徴収税額の合計',true);
  var social=amt('social','社会保険料控除の額',true);
+ var medical=amt('medical','医療費（保険金などで補てんされる金額を引いた額）',true);
+ var donation=amt('donation','寄附金の合計',true);
  if(errors.length)return {ok:false,errors:errors};
  if(unadj>pay)errors.push({field:'unadj',message:'年末調整を受けなかった給与が、給与の合計を超えています。'});
  if(wh>pay+other)errors.push({field:'withheld',message:'源泉徴収税額が収入を超えています。入力を確認してください。'});
@@ -220,7 +237,11 @@ function judge(o){
  var total=G+other;
  var studentOk=o.student===true&&total<=K.STUDENT_MAX;
  var SD=studentOk?K.STUDENT:0;
- var ded=K.BASIC+SD+social;
+ var medFloor=total<K.MED_SMALL_LT?Math.floor(total*5/100):K.MED_FLOOR;
+ var MC=Math.min(K.MED_CAP,Math.max(0,medical-medFloor));
+ var donBase=Math.min(donation,Math.floor(total*40/100));
+ var DC=donation>0?Math.max(0,donBase-K.DON_FLOOR):0;
+ var ded=K.BASIC+SD+social+MC+DC;
  var T=Math.floor(Math.max(0,total-ded)/1000)*1000;
  if(T>K.T5_MAX)return {ok:false,outOfScope:true,errors:[{field:'other',message:'課税される所得金額が1,950,000円以上になるため、このツールの計算（税率5%）の対象外です。'}]};
  var tax=Math.floor(T*5*1021/10000000)*100;
@@ -229,7 +250,7 @@ function judge(o){
  if(places==='1'){sum=other;cond=other>K.LIMIT20;}
  else{sum=unadj+other;net=pay-(social+SD);exempt150=net<=K.LIMIT150&&other<=K.LIMIT20;cond=sum>K.LIMIT20&&!exempt150;}
  var kind=diff>0?'refund':(cond?'required':'none');
- return {ok:true,places:places,pay:pay,unadj:unadj,other:other,withheld:wh,social:social,student:o.student===true,studentOk:studentOk,studentDenied:o.student===true&&!studentOk,
+ return {ok:true,places:places,pay:pay,unadj:unadj,other:other,withheld:wh,social:social,medical:medical,donation:donation,medFloor:medFloor,MC:MC,donBase:donBase,DC:DC,student:o.student===true,studentOk:studentOk,studentDenied:o.student===true&&!studentOk,
   G:G,total:total,SD:SD,ded:ded,T:T,tax:tax,diff:diff,refund:diff>0?diff:0,short:diff<0?-diff:0,
   sum:sum,net:net,exempt150:exempt150,cond:cond,kind:kind,label:LABEL[kind],zeroTax:tax===0&&wh===0};}
 // 判定の理由（No.1900 のどの要件か）を文で返す
@@ -239,9 +260,11 @@ function reasons(r){
   a.push('給与は1か所：給与以外の所得 '+yen(r.other)+(r.other>K.LIMIT20?'（20万円を超える）':'（20万円以下）'));
  }else{
   a.push('給与は2か所以上：年末調整を受けなかった給与 '+yen(r.unadj)+' ＋ 給与以外の所得 '+yen(r.other)+' ＝ '+yen(r.sum)+(r.sum>K.LIMIT20?'（20万円を超える）':'（20万円以下）'));
-  if(r.sum>K.LIMIT20)a.push('150万円の注：給与の合計 '+yen(r.pay)+' − 所得控除（社会保険料・勤労学生） '+yen(r.social+r.SD)+' ＝ '+yen(r.net)+(r.exempt150?'（150万円以下で、給与以外の所得も20万円以下のため申告不要の側）':'（注には当たらない）'));
+  if(r.sum>K.LIMIT20)a.push('150万円の注：給与の合計 '+yen(r.pay)+' − 所得控除（社会保険料・勤労学生） '+yen(r.social+r.SD)+' ＝ '+yen(r.net)+(r.exempt150?'（150万円以下で、給与以外の所得も20万円以下のため申告不要の側）':'（注には当たらない）')+(r.MC||r.DC?'。医療費控除・寄附金控除はこの計算では引きません':''));
  }
- a.push('税額の目安：給与所得 '+yen(r.G)+' ＋ 給与以外の所得 '+yen(r.other)+' − 所得控除 '+yen(r.ded)+'（基礎控除104万円'+(r.SD?'・勤労学生27万円':'')+(r.social?'・社会保険料':'')+'）→ 課税される所得金額 '+yen(r.T)+' → 所得税と復興特別所得税 '+yen(r.tax));
+ if(r.medical>0)a.push('医療費控除（No.1120）：医療費 '+yen(r.medical)+' − '+yen(r.medFloor)+'（'+(r.total<K.MED_SMALL_LT?'総所得金額等の5%':'10万円')+'） ＝ '+yen(r.MC)+(r.MC===K.MED_CAP?'（最高200万円）':''));
+ if(r.donation>0)a.push('寄附金控除（No.1150）：寄附金 '+yen(r.donation)+' と総所得金額等の40% '+yen(Math.floor(r.total*40/100))+' の低い方 '+yen(r.donBase)+' − 2,000円 ＝ '+yen(r.DC));
+ a.push('税額の目安：給与所得 '+yen(r.G)+' ＋ 給与以外の所得 '+yen(r.other)+' − 所得控除 '+yen(r.ded)+'（基礎控除104万円'+(r.SD?'・勤労学生27万円':'')+(r.social?'・社会保険料':'')+(r.MC?'・医療費控除':'')+(r.DC?'・寄附金控除':'')+'）→ 課税される所得金額 '+yen(r.T)+' → 所得税と復興特別所得税 '+yen(r.tax));
  a.push('源泉徴収税額の合計 '+yen(r.withheld)+(r.diff>0?' → 戻る見込み 約'+yen(r.diff):(r.diff<0?' → 不足 約'+yen(-r.diff):' → 過不足なし')));
  return a;}
 return {K:K,LABEL:LABEL,parseYen:parseYen,judge:judge,reasons:reasons,yen:yen,comma:comma};
@@ -254,7 +277,7 @@ var S=SKC;
 function $(id){return document.getElementById(id);}
 function el(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined)e.textContent=x;if(c)e.className=c;return e;}
 function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
-var F=['pay','unadj','other','withheld','social'];
+var F=['pay','unadj','other','withheld','social','medical','donation'];
 var SUB={
  required:'国税庁 No.1900 の要件に当たり、源泉徴収された税額では足りない見込みです。確定申告の期間に確定申告をします。期間は国税庁の案内で確かめてください。',
  refund:'源泉徴収された税額が、計算した税額より多い見込みです。還付申告をすると、差額が戻る可能性があります。還付申告は令和9年1月1日から5年間出せます（国税庁 No.2030）。',
@@ -283,6 +306,8 @@ function render(){
  if(r.studentDenied)ol.appendChild(el('li','合計所得金額が890,000円を超えるため、勤労学生控除は計算に入れていません（令和8年分の要件は89万円以下）。'));
  if(places==='1'&&val('nencho')==='no'&&r.kind==='refund')ol.appendChild(el('li','年の途中で辞めて年末調整を受けていない場合は、確定申告で源泉徴収された税金の精算ができます（国税庁 No.1910）。'));
  if(r.withheld===0&&r.kind!=='required')ol.appendChild(el('li','源泉徴収税額が0円なら、還付申告をしても戻る所得税はありません。'));
+ if(r.donation>0)ol.appendChild(el('li','ふるさと納税のワンストップ特例を申請していても、確定申告をすると特例の申請は無効になります。確定申告をするときは、特例を申請した分も含めて寄附金控除を申告します（国税庁 No.1155）。'));
+ if(r.donation>0&&r.kind==='none')ol.appendChild(el('li','ワンストップ特例を申請していない場合、ふるさと納税の寄附金控除を受けるには確定申告が必要です（国税庁 No.1155）。このツールは所得税だけの判定で、住民税への効き方は計算していません。'));
  $('liveSr').textContent='判定は'+r.label+'です。';}
 document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('#input'))render();});
 document.addEventListener('change',function(ev){if(ev.target.closest&&ev.target.closest('#input'))render();});

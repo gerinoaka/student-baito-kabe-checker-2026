@@ -86,12 +86,65 @@ t('S07 canonical/og:url, no ad markup, sources nta/e-Gov, FAQ == JSON-LD, fixed 
   const markup = html.replace(/<style>[\s\S]*?<\/style>/, '');
   ['links-config.js', 'prCards', 'px.a8.net', 'a8mat', 'rel="sponsored', 'ad-slot', 'innerHTML', 'localStorage', 'fetch(', '2月16日', '3月15日', '必ず'].forEach((w) => assert.ok(!markup.includes(w), 'has ' + w));
   const ext = [...html.matchAll(/<a\b[^>]*href="(https?:[^"]*)"/g)].map((m) => new URL(m[1]).hostname);
-  assert.strictEqual(ext.length, 7); ext.forEach((h) => assert.ok(['www.nta.go.jp', 'laws.e-gov.go.jp'].includes(h), 'host ' + h));
-  ['No.1900', '20万円', '150万円', '令和8年4月1日現在法令等', '最終確認日 2026-12-01', '還付申告ができる目安', '第121条'].forEach((w) => assert.ok(html.includes(w), 'missing ' + w));
+  assert.strictEqual(ext.length, 10); ext.forEach((h) => assert.ok(['www.nta.go.jp', 'laws.e-gov.go.jp'].includes(h), 'host ' + h));
+  ['No.1900', '20万円', '150万円', '令和8年4月1日現在法令等', '最終確認日 2026-12-02', '還付申告ができる目安', '第121条', 'No.1120', 'No.1150', 'No.1155'].forEach((w) => assert.ok(html.includes(w), 'missing ' + w));
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = ld.find((x) => x['@type'] === 'FAQPage'); const sec = html.match(/<section id="faq" class="faq">([\s\S]*?)<\/section>/)[1];
   const qs = [...sec.matchAll(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
   assert.strictEqual(qs.length, 3); assert.deepStrictEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), qs);
+});
+// ---- S08 医療費控除（No.1120）・寄附金控除（No.1150）。2026-12-02 追加 ----
+// 独立に書いた期待値（医療費控除・寄附金控除を含む）
+const expTax2 = (pay, other, social, student, med, don) => {
+  const G = pay < 741000 ? 0 : pay - 740000; const total = G + other; const sd = student && total <= 890000 ? 270000 : 0;
+  const floor = total < 2000000 ? Math.floor(total * 0.05) : 100000; const mc = Math.min(2000000, Math.max(0, med - floor));
+  const dc = don > 0 ? Math.max(0, Math.min(don, Math.floor(total * 0.4)) - 2000) : 0;
+  const T = Math.floor(Math.max(0, total - 1040000 - sd - social - mc - dc) / 1000) * 1000; return Math.floor(T * 0.05 * 1.021 / 100 + 1e-9) * 100;
+};
+t('S08 medical: total < 2,000,000 uses 5% of total income; total >= 2,000,000 uses 100,000; cap 2,000,000', () => {
+  const a = j({ pay: 1000000, unadj: 0, medical: 50000 }); assert.strictEqual(a.total, 260000); assert.strictEqual(a.medFloor, 13000); assert.strictEqual(a.MC, 37000);
+  const b = j({ pay: 2190000, unadj: 0, other: 600000, medical: 150000 }); assert.strictEqual(b.total, 2050000); assert.strictEqual(b.medFloor, 100000); assert.strictEqual(b.MC, 50000);
+  const c = j({ pay: 2190000, unadj: 0, other: 1000000, medical: 3000000 }); assert.strictEqual(c.MC, 2000000);
+  assert.strictEqual(j({ pay: 1000000, unadj: 0, medical: 13000 }).MC, 0); assert.strictEqual(j({ pay: 1000000, unadj: 0, medical: 13001 }).MC, 1);
+  assert.strictEqual(j({ pay: 1000000, unadj: 0 }).MC, 0);
+});
+t('S08 donation: min(donation, 40% of total income) - 2,000', () => {
+  assert.strictEqual(j({ pay: 1000000, unadj: 0, donation: 30000 }).DC, 28000);
+  const r = j({ pay: 1000000, unadj: 0, donation: 200000 }); assert.strictEqual(r.donBase, 104000); assert.strictEqual(r.DC, 102000);
+  assert.strictEqual(j({ pay: 1000000, unadj: 0, donation: 2000 }).DC, 0); assert.strictEqual(j({ pay: 1000000, unadj: 0, donation: 1000 }).DC, 0);
+  assert.strictEqual(j({ pay: 700000, unadj: 0, donation: 10000 }).DC, 0);
+});
+t('S08 150万 note ignores medical / donation (No.1900); 20万 requirement unchanged', () => {
+  const r = j({ pay: 1600000, unadj: 300000, medical: 500000, donation: 100000 }); assert.strictEqual(r.net, 1600000); assert.strictEqual(r.exempt150, false); assert.strictEqual(r.cond, true);
+  const s = j({ pay: 1500000, unadj: 300000, medical: 500000 }); assert.strictEqual(s.net, 1500000); assert.strictEqual(s.exempt150, true);
+});
+t('S08 medical deduction can turn "required" into "refund"', () => {
+  const a = j({ pay: 2000000, unadj: 500000, withheld: 11200 }); assert.strictEqual(a.kind, 'required'); assert.strictEqual(a.diff, 0);
+  const b = j({ pay: 2000000, unadj: 500000, withheld: 11200, medical: 200000 }); assert.strictEqual(b.medFloor, 63000); assert.strictEqual(b.MC, 137000); assert.strictEqual(b.T, 83000); assert.strictEqual(b.tax, 4200); assert.strictEqual(b.kind, 'refund'); assert.strictEqual(b.refund, 7000);
+});
+t('S08 tax equals independent formula on a grid (with medical / donation)', () => {
+  for (let pay = 0; pay < 2191000; pay += 53000) for (const other of [0, 300000]) for (const st of [false, true]) for (const med of [0, 80000, 400000]) for (const don of [0, 20000, 300000]) {
+    const r = j({ pay: pay, unadj: 0, other: other, social: 0, student: st, medical: med, donation: don }); assert.ok(r.ok, pay + '/' + other);
+    assert.strictEqual(r.tax, expTax2(pay, other, 0, st, med, don), [pay, other, st, med, don].join('/'));
+    assert.strictEqual(r.tax, expTax2(pay, other, 0, st, 0, 0) >= r.tax ? r.tax : -1, 'deductions never raise tax');
+  }
+});
+t('S08 errors and reasons', () => {
+  assert.strictEqual(j({ pay: 1000000, unadj: 0, medical: -1 }).ok, false); assert.strictEqual(j({ pay: 1000000, unadj: 0, donation: 1.5 }).ok, false);
+  assert.strictEqual(j({ pay: 1000000, unadj: 0, medical: null, donation: null }).ok, true);
+  const a = S.reasons(j({ pay: 1000000, unadj: 0, medical: 50000, donation: 30000 }));
+  assert.ok(a.some((x) => x.includes('No.1120') && x.includes('50,000円') && x.includes('13,000円') && x.includes('37,000円')), 'medical line');
+  assert.ok(a.some((x) => x.includes('No.1150') && x.includes('30,000円') && x.includes('28,000円')), 'donation line');
+  assert.ok(a.some((x) => x.startsWith('税額の目安') && x.includes('医療費控除') && x.includes('寄附金控除')), 'tax line');
+  const b = S.reasons(j({ pay: 1600000, unadj: 300000, medical: 500000 })); assert.ok(b[1].includes('医療費控除・寄附金控除はこの計算では引きません'));
+  assert.ok(!S.reasons(j({ pay: 1600000, unadj: 300000 }))[1].includes('医療費控除'));
+});
+t('S08 page: inputs, No.1155 one-stop notes in the UI script, basis wording', () => {
+  ['id="medical"', 'id="e-medical"', 'id="donation"', 'id="e-donation"'].forEach((w) => assert.ok(html.includes(w), w));
+  const ui = html.match(/<script id="ui">([\s\S]*?)<\/script>/)[1];
+  assert.ok(ui.includes("'medical','donation'") && ui.includes('ワンストップ特例') && ui.includes('無効') && ui.includes('No.1155'));
+  const basis = html.match(/<section id="basis">([\s\S]*?)<\/section>/)[1];
+  ['No.1120', '最高200万円', '総所得金額等の5%', 'No.1150', '40%', '2,000円', '150万円の計算に入れず', 'セルフメディケーション税制', 'No.1155'].forEach((w) => assert.ok(basis.includes(w), 'basis ' + w));
 });
 console.log('pass ' + pass + ' / fail ' + fail);
 if (fail) process.exitCode = 1;
