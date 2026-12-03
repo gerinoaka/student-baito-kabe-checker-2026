@@ -32,12 +32,12 @@ c('X02 related links', () => {
 c('X03 sitemap == canonicals', () => {
   const locs = [...rd('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
   const can = PAGES.map((p) => rd(p).match(/<link rel="canonical" href="([^"]*)"/)[1]);
-  assert.strictEqual(locs.length, 35);
+  assert.strictEqual(locs.length, 36);
   assert.deepStrictEqual(can.slice().sort(), DIRS.map((d) => BASE + d).sort());
-  const extra = ['about/', 'tools/', 'privacy/', 'guides/150-wall-guide/', 'guides/kakemochi-tax-guide/', 'guides/es-star-method/', 'guides/student-nisa-start/', 'guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/', 'guides/gensen-choshu-hyo/', 'guides/kinro-gakusei-kojo/', 'guides/student-juminzei/', 'guides/oya-kojo-daigakusei/', 'guides/fuyo-kojo-shinkokusho/', 'guides/gakusei-nofu-tokurei/', 'guides/furusato-gakusei/', 'guides/kanpu-shinkoku-sumaho/', 'guides/gensen-todokanai/', 'guides/furusato-onestop/', 'guides/resort-baito-gakusei/', 'guides/nencho-kinro-gakusei/', 'guides/kakemochi-nencho/', 'guides/nencho-kekka-kakunin/', 'guides/yameta-baito-nencho/', 'scholarship/', 'furusato-calc/', 'gensen-checklist/', 'shinkoku-check/'];
+  const extra = ['about/', 'tools/', 'privacy/', 'guides/150-wall-guide/', 'guides/kakemochi-tax-guide/', 'guides/es-star-method/', 'guides/student-nisa-start/', 'guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/', 'guides/gensen-choshu-hyo/', 'guides/kinro-gakusei-kojo/', 'guides/student-juminzei/', 'guides/oya-kojo-daigakusei/', 'guides/fuyo-kojo-shinkokusho/', 'guides/gakusei-nofu-tokurei/', 'guides/furusato-gakusei/', 'guides/kanpu-shinkoku-sumaho/', 'guides/gensen-todokanai/', 'guides/furusato-onestop/', 'guides/resort-baito-gakusei/', 'guides/nencho-kinro-gakusei/', 'guides/kakemochi-nencho/', 'guides/nencho-kekka-kakunin/', 'guides/yameta-baito-nencho/', 'guides/iryohi-kojo-gakusei/', 'scholarship/', 'furusato-calc/', 'gensen-checklist/', 'shinkoku-check/'];
   assert.deepStrictEqual(locs.slice().sort(), can.concat(extra.map((d) => BASE + d)).sort());
   extra.forEach((d) => assert.strictEqual(rd(d + 'index.html').match(/<link rel="canonical" href="([^"]*)"/)[1], BASE + d, d));
-  assert.strictEqual(new Set(locs).size, 35);
+  assert.strictEqual(new Set(locs).size, 36);
 });
 c('X04 no stray root files in subfolders', () => {
   DIRS.slice(1).forEach((d) => ['sitemap.xml', 'robots.txt', '.nojekyll'].forEach((f) => assert.ok(!fs.existsSync(path.join(root, d, f)), d + f)));
@@ -76,7 +76,7 @@ const TOOL_DIRS = DIRS.concat(['scholarship/', 'furusato-calc/', 'gensen-checkli
 const SKC = 'shinkoku-check/';
 const GCL = 'gensen-checklist/';   // furusato-calc は 2026-11-26 追加（scholarship と同じく6ページの DIRS には入れない）
 const FCALC = 'furusato-calc/';   // ツールのフォルダ（奨学金は6ページの DIRS には入れず、フェーズ4で足す）
-const GUIDE_DIRS = ['guides/150-wall-guide/', 'guides/kakemochi-tax-guide/', 'guides/es-star-method/', 'guides/student-nisa-start/', 'guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/', 'guides/gensen-choshu-hyo/', 'guides/kinro-gakusei-kojo/', 'guides/student-juminzei/', 'guides/oya-kojo-daigakusei/', 'guides/fuyo-kojo-shinkokusho/', 'guides/gakusei-nofu-tokurei/', 'guides/furusato-gakusei/', 'guides/kanpu-shinkoku-sumaho/', 'guides/gensen-todokanai/', 'guides/furusato-onestop/', 'guides/resort-baito-gakusei/', 'guides/nencho-kinro-gakusei/', 'guides/kakemochi-nencho/', 'guides/nencho-kekka-kakunin/', 'guides/yameta-baito-nencho/'];
+const GUIDE_DIRS = ['guides/150-wall-guide/', 'guides/kakemochi-tax-guide/', 'guides/es-star-method/', 'guides/student-nisa-start/', 'guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/', 'guides/gensen-choshu-hyo/', 'guides/kinro-gakusei-kojo/', 'guides/student-juminzei/', 'guides/oya-kojo-daigakusei/', 'guides/fuyo-kojo-shinkokusho/', 'guides/gakusei-nofu-tokurei/', 'guides/furusato-gakusei/', 'guides/kanpu-shinkoku-sumaho/', 'guides/gensen-todokanai/', 'guides/furusato-onestop/', 'guides/resort-baito-gakusei/', 'guides/nencho-kinro-gakusei/', 'guides/kakemochi-nencho/', 'guides/nencho-kekka-kakunin/', 'guides/yameta-baito-nencho/', 'guides/iryohi-kojo-gakusei/'];
 const SEASON = ['guides/gensen-choshu-hyo/', 'guides/kinro-gakusei-kojo/', 'guides/student-juminzei/', 'guides/oya-kojo-daigakusei/'];
 const FUYO = 'guides/fuyo-kojo-shinkokusho/';   // 2026-11-23 追加（扶養控除等申告書の書き方・令和9年分）
 const NOFU = 'guides/gakusei-nofu-tokurei/';   // 2026-11-24 追加（国民年金の学生納付特例）
@@ -90,7 +90,8 @@ const KNEN = 'guides/nencho-kinro-gakusei/';   // 2026-11-30 追加（年末調�
 const KMEN = 'guides/kakemochi-nencho/';   // 2026-11-30 追加（掛け持ちバイトの年末調整）
 const KKAK = 'guides/nencho-kekka-kakunin/';   // 2026-12-01 追加（年末調整の結果の確かめ方）
 const YMEN = 'guides/yameta-baito-nencho/';   // 2026-12-02 追加（年の途中でバイトを辞めた学生の年末調整と確定申告）
-const GDATE = (d) => (d === YMEN ? '2026-12-02' : d === KKAK ? '2026-12-01' : d === KNEN || d === KMEN ? '2026-11-30' : d === ONES || d === RESO ? '2026-11-27' : d === GENS ? '2026-11-26' : d === SUMA ? '2026-11-25' : d === NOFU || d === FURU ? '2026-11-24' : d === FUYO ? '2026-11-23' : SEASON.includes(d) ? '2026-11-22' : ['guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/'].includes(d) ? '2026-11-19' : '2026-11-17');   // 公開日・更新日（11-19 の3本、11-22 の季節4本）
+const IRYO = 'guides/iryohi-kojo-gakusei/';   // 2026-12-03 追加（学生が医療費控除を受けるとき）
+const GDATE = (d) => (d === IRYO ? '2026-12-03' : d === YMEN ? '2026-12-02' : d === KKAK ? '2026-12-01' : d === KNEN || d === KMEN ? '2026-11-30' : d === ONES || d === RESO ? '2026-11-27' : d === GENS ? '2026-11-26' : d === SUMA ? '2026-11-25' : d === NOFU || d === FURU ? '2026-11-24' : d === FUYO ? '2026-11-23' : SEASON.includes(d) ? '2026-11-22' : ['guides/nenmatsu-chosei-miss/', 'guides/kokuho-150-cost/', 'guides/baito-nisa-monthly/'].includes(d) ? '2026-11-19' : '2026-11-17');   // 公開日・更新日（11-19 の3本、11-22 の季節4本）
 const stripComments = (h) => h.replace(/<!--[\s\S]*?-->/g, '');
 const ldBlocks = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const resolves = (page, href) => fs.existsSync(path.join(path.resolve(path.dirname(path.join(root, page)), href), 'index.html'));
@@ -296,7 +297,8 @@ const GCFG = {
   'guides/nencho-kinro-gakusei/': { tools: ['../../', '../../furusato-calc/'], hosts: ['www.nta.go.jp'], must: ['12月31日の現況', '89万円以下', '163万円', '74万円', '令和8年12月1日', '令和8年分', '令和9年分', '扶養控除等（異動）申告書', '勤労学生', '内容欄', '異動申告書', '補正', '年末調整を行う時までに', '改正前の内容になっている場合がある', 'Q2-1', 'Q1-3', 'Q7-1', '基礎控除申告書', '1,550,000円', '810,000円', '890,000円', '900,000円', '専修学校', '5年間', 'No.1155', 'ワンストップ特例', '第二表'], not: ['必ず戻る', '全員が対象', '確実に非課税', '130万円まで非課税です', '150万円と書いて', '裏面には150万円'] },
   'guides/kakemochi-nencho/': { tools: ['../../kakemochi/', '../../gensen-checklist/'], hosts: ['www.nta.go.jp'], must: ['1か所にしか出せません', '主たる給与', '従たる給与', '甲欄', '乙欄', '丙欄', '2か月以内', '原則として年末調整できず', '年末まで勤務', '136万円以下', '前の勤務先の源泉徴収票', '20万円を超える', '150万円以下', '還付される人', '令和8年4月1日現在', '5年間', 'No.1155', 'ワンストップ特例', 'Q1-3'], not: ['必ず戻る', '全員が対象', '給料が多い方', '給与が多い方', 'に出すべきです', '確定申告は不要です。'] },
   'guides/nencho-kekka-kakunin/': { tools: ['../../gensen-checklist/', '../../kakemochi/'], hosts: ['www.nta.go.jp'], must: ['年末調整をした受給者のみ', '給与所得控除後の金額', '所得控除の額の合計額', '基礎控除の額', '勤労学生', '○', '1,040,000円', '270,000円', '489万円以下', '27万円', '741,000円', '2,191,000円', '支払金額−740,000円', '1,780,000円', '950,000円', '令和8年度税制改正の前', 'Q1-3', 'Q7-1', 'Q3-3', '翌年1月末日', '翌年1月31日', '勤務先に連絡', '確定申告', '5年間', 'No.1900', 'No.2665', '基礎控除申告書', '社会保険料等の金額', '住民税'], not: ['必ず戻る', '全員が対象', '確実に', 'やり直してもらえます', '1月31日までならやり直せます', '確定申告は不要です。', '還付されます。'] },
-  'guides/yameta-baito-nencho/': { tools: ['../../shinkoku-check/', '../../gensen-checklist/'], hosts: ['www.nta.go.jp'], must: ['原則として年末調整の対象になりません', '136万円以下', '他の勤務先から給与の支払を受ける見込み', '12月に支給されるべき給与等', '退職の時', '乙欄', '年末調整をした受給者のみ', '退職の日以後1か月以内', '489万円以下', '104万円', '95万円', '11月30日以前', '最後の給与を支払った日', 'Q1-3', 'Q7-1', '950,000円', 'No.2674', '前の勤務先の源泉徴収票', 'あん分', 'No.1910', '5年間', '令和9年1月1日', 'No.1900', '令和9年3月15日', 'No.1155', 'ワンストップ特例', '勤務先に確認'], not: ['必ず戻る', '全員が対象', '確定申告は不要です。', '還付されます。', '年末調整をしてもらえます。', '2月16日'] }
+  'guides/yameta-baito-nencho/': { tools: ['../../shinkoku-check/', '../../gensen-checklist/'], hosts: ['www.nta.go.jp'], must: ['原則として年末調整の対象になりません', '136万円以下', '他の勤務先から給与の支払を受ける見込み', '12月に支給されるべき給与等', '退職の時', '乙欄', '年末調整をした受給者のみ', '退職の日以後1か月以内', '489万円以下', '104万円', '95万円', '11月30日以前', '最後の給与を支払った日', 'Q1-3', 'Q7-1', '950,000円', 'No.2674', '前の勤務先の源泉徴収票', 'あん分', 'No.1910', '5年間', '令和9年1月1日', 'No.1900', '令和9年3月15日', 'No.1155', 'ワンストップ特例', '勤務先に確認'], not: ['必ず戻る', '全員が対象', '確定申告は不要です。', '還付されます。', '年末調整をしてもらえます。', '2月16日'] },
+  'guides/iryohi-kojo-gakusei/': { tools: ['../../shinkoku-check/', '../../gensen-checklist/'], hosts: ['www.nta.go.jp'], must: ['No.1120', '最高200万円', '10万円', '総所得金額等が200万円未満', '5%', '保険金などで補てんされる金額', '74万1,000円以上219万1,000円未満', '収入金額−74万円', 'No.1410', '104万円', '489万円以下', 'No.1199', '178万円以下', '13,000円', '87,000円', '133,000円', 'No.1122', 'ビタミン剤', 'ガソリン代', '公共交通機関', '容ぼうを美化', 'No.1128', '未払い', '歯科ローン', '高額療養費', '引ききれない', 'あん分', '見込額', '生計を一にする', '所得税基本通達2-47', '学資金', '実際に支払った人', 'No.1129', '12,000円', '88,000円', '一定の取組', 'No.1131', '両方は受けられません', '変えることもできません', '医療費控除の明細書', '医療費通知', 'マイナポータル連携', '5年間', 'No.2030', '令和9年1月1日', '令和9年3月15日（月）', 'No.1900', 'No.1155', 'ワンストップ特例', '無効', '市区町村に相談', 'セルフメディケーション税制は計算していません'], not: ['必ず戻る', '全員が対象', '確実に', '2月16日', '住民税も安く', '入力マニュアルに従って'] }
 };
 const BANNED = ['落ちない', '必ず', '絶対', '確実', '間違いなく', '100%', '最強', '最安', '儲か', '損しない', '誰でも', '受かる', '合格できる', '通過できる', '業界最大'];
 const SELLER = '学生バイトお役立ちツール 運営事務局';
@@ -517,7 +519,7 @@ const sentences = (h) => { const m = mainOf(h); const out = [];
 c('T1 ds identical to about, canonical/og:url/sitemap, lastmod, sitemap 29, tools 4 links + ItemList 26', () => {
   const base = css(rd('about/index.html'));
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 35); assert.strictEqual(new Set(locs).size, 35);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(new Set(locs).size, 36);
   const tools = stripComments(rd('tools/index.html'));
   SEASON.forEach((d) => {
     const h = gh(d);
@@ -528,7 +530,7 @@ c('T1 ds identical to about, canonical/og:url/sitemap, lastmod, sitemap 29, tool
     const blk = sm.match(new RegExp('<loc>' + (BASE + d).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(blk, d + ' lastmod'); assert.strictEqual(blk[1], '2026-11-22');
     assert.ok(tools.includes('href="../' + d + '"'), d + ' in tools');
   });
-  assert.strictEqual(ldBlocks(rd('tools/index.html'))[0].mainEntity.numberOfItems, 32);
+  assert.strictEqual(ldBlocks(rd('tools/index.html'))[0].mainEntity.numberOfItems, 33);
 });
 c('T2 og:image png exists and matches the plan', () => SEASON.forEach((d) => {
   const h = gh(d); const og = attr(h, /<meta property="og:image" content="([^"]*)"/);
@@ -628,12 +630,12 @@ c('F1 ds identical to about, canonical/og:url/sitemap lastmod 2026-11-23, sitema
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + FUYO);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + FUYO);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 35); assert.strictEqual(new Set(locs).size, 35); assert.strictEqual(locs[locs.length - 12], BASE + FUYO);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(new Set(locs).size, 36); assert.strictEqual(locs[locs.length - 13], BASE + FUYO);
   const lm = (d) => { const b = sm.match(new RegExp('<loc>' + (BASE + d).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b, d + ' lastmod'); return b[1]; };
   assert.strictEqual(lm(FUYO), '2026-11-23');
   SEASON.forEach((d) => assert.strictEqual(lm(d), '2026-11-22', d + ' lastmod unchanged'));
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + FUYO + '"'));
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement.length, 32);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement.length, 33);
   assert.strictEqual(ld.itemListElement[18].url, BASE + FUYO); assert.strictEqual(ld.itemListElement[18].position, 19);
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-11-23'); assert.strictEqual(art.dateModified, '2026-11-23');
@@ -721,7 +723,7 @@ c('N1 ds identical to about, canonical/og:url, sitemap lastmod 2026-11-24 (last)
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + NOFU);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + NOFU);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 11], BASE + NOFU);
+  assert.strictEqual(locs[locs.length - 12], BASE + NOFU);
   const b = sm.match(new RegExp('<loc>' + (BASE + NOFU).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-24');
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + NOFU + '"'));
   const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.itemListElement[19].url, BASE + NOFU); assert.strictEqual(ld.itemListElement[19].position, 20);
@@ -803,7 +805,7 @@ c('R1 ds identical to about, canonical/og:url, sitemap last + lastmod, tools lin
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + FURU);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + FURU);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 10], BASE + FURU);
+  assert.strictEqual(locs[locs.length - 11], BASE + FURU);
   const b = sm.match(new RegExp('<loc>' + (BASE + FURU).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-24');
   const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.itemListElement[20].url, BASE + FURU); assert.strictEqual(ld.itemListElement[20].position, 21);
   assert.ok(stripComments(rd('tools/index.html')).includes('href="../' + FURU + '"'));
@@ -886,9 +888,9 @@ c('K1 ds identical to about, canonical/og:url, sitemap last + lastmod, tools lin
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + SUMA);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + SUMA);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 9], BASE + SUMA);
+  assert.strictEqual(locs[locs.length - 10], BASE + SUMA);
   const b = sm.match(new RegExp('<loc>' + (BASE + SUMA).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-25');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[21].url, BASE + SUMA); assert.strictEqual(ld.itemListElement[21].position, 22);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[21].url, BASE + SUMA); assert.strictEqual(ld.itemListElement[21].position, 22);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + SUMA + '"'));
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-11-25'); assert.strictEqual(art.dateModified, '2026-11-25');
@@ -965,9 +967,9 @@ c('Z1 furusato-calc: ds == root, canonical/og:url, sitemap last + lastmod, tools
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + FCALC);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + FCALC);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 8], BASE + FCALC);
+  assert.strictEqual(locs[locs.length - 9], BASE + FCALC);
   const b = sm.match(new RegExp('<loc>' + (BASE + FCALC).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-26');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[22].url, BASE + FCALC); assert.strictEqual(ld.itemListElement[22].position, 23);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[22].url, BASE + FCALC); assert.strictEqual(ld.itemListElement[22].position, 23);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + FCALC + '"')); assert.ok(t.includes('計算ツール' + TOOL_DIRS.length + '本'), 'tool count text');
   const tax = attr(t, /(<section class="card" id="cat-tax"[\s\S]*?<\/section>)/); assert.ok(tax.includes('href="../' + FCALC + '"'), 'in tax list');
 });
@@ -996,9 +998,9 @@ c('J1 ds identical to about, canonical/og:url, sitemap 3rd from last + lastmod, 
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + GENS);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + GENS);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 7], BASE + GENS);
+  assert.strictEqual(locs[locs.length - 8], BASE + GENS);
   const b = sm.match(new RegExp('<loc>' + (BASE + GENS).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-26');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[23].url, BASE + GENS); assert.strictEqual(ld.itemListElement[23].position, 24);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[23].url, BASE + GENS); assert.strictEqual(ld.itemListElement[23].position, 24);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + GENS + '"'));
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-11-26'); assert.strictEqual(art.dateModified, '2026-11-26');
@@ -1070,9 +1072,9 @@ c('O1 ds, canonical/og:url, sitemap 2nd from last + lastmod, tools link + ItemLi
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + ONES);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + ONES);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 35); assert.strictEqual(locs[locs.length - 6], BASE + ONES);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(locs[locs.length - 7], BASE + ONES);
   const b = sm.match(new RegExp('<loc>' + (BASE + ONES).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-11-27');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[24].url, BASE + ONES); assert.strictEqual(ld.itemListElement[24].position, 25);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[24].url, BASE + ONES); assert.strictEqual(ld.itemListElement[24].position, 25);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + ONES + '"'));
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-11-27'); assert.strictEqual(art.dateModified, '2026-11-27');
@@ -1113,7 +1115,7 @@ c('O5 hedging: no uniform application deadline, deadline left to the donee', () 
 c('O6 cross links: furusato-calc and furusato-gakusei link to it once; internal article links resolve', () => {
   const m = mainOf(gh(ONES));
   const hs = [...new Set([...m.matchAll(/<a\b[^>]*?\bhref="(\.\.\/[a-z0-9-]+\/)"/g)].map((x) => x[1]))];
-  assert.deepStrictEqual(hs.slice().sort(), ['../furusato-gakusei/', '../kakemochi-tax-guide/', '../kanpu-shinkoku-sumaho/']);
+  assert.deepStrictEqual(hs.slice().sort(), ['../furusato-gakusei/', '../iryohi-kojo-gakusei/', '../kakemochi-tax-guide/', '../kanpu-shinkoku-sumaho/']);
   hs.forEach((x) => assert.ok(rsl(ONES + 'index.html', x), '-> ' + x));
   const f = mainOf(gh(FURU)); assert.strictEqual((f.match(/href="\.\.\/furusato-onestop\/"/g) || []).length, 1);
   assert.ok(f.includes('<a href="../furusato-onestop/">ワンストップ特例の申請手順</a>'));
@@ -1126,7 +1128,7 @@ c('V1 ds, canonical/og:url, sitemap 3rd from last + lastmod, tools link + ItemLi
   const h = gh(RESO); assert.strictEqual(css(h), css(rd('about/index.html')));
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + RESO);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs[locs.length - 5], BASE + RESO);
+  assert.strictEqual(locs[locs.length - 6], BASE + RESO);
   const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.itemListElement[25].url, BASE + RESO); assert.strictEqual(ld.itemListElement[25].position, 26);
   assert.ok(ld.itemListElement[25].name.includes('【PR】'), 'PR mark in hub');
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + RESO + '"') && t.includes('【PR】</strong>'));
@@ -1195,15 +1197,15 @@ c('W3 gensen-checklist: dated deadline only R9-02-01, gensen-todokanai links to 
 
 // ---- 年末調整で勤労学生控除を受けるには・掛け持ちバイトの年末調整（2026-11-30 追加）。P1〜P4・Q1〜Q4 ----
 const ymdRe = (u) => new RegExp('<loc>' + u.replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>');
-[[KNEN, 4, 27, 'P'], [KMEN, 3, 28, 'Q']].forEach(([D, fromLast, idx, L]) => {
+[[KNEN, 5, 27, 'P'], [KMEN, 4, 28, 'Q']].forEach(([D, fromLast, idx, L]) => {
   c(L + '1 ds, canonical/og:url, sitemap position + lastmod, tools link + ItemList ' + (idx + 1) + 'th, count text, dates', () => {
     const h = gh(D); assert.strictEqual(css(h), css(rd('about/index.html')));
     assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + D);
     assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + D);
     const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-    assert.strictEqual(locs.length, 35); assert.strictEqual(locs[locs.length - fromLast], BASE + D);
+    assert.strictEqual(locs.length, 36); assert.strictEqual(locs[locs.length - fromLast], BASE + D);
     const b = sm.match(ymdRe(BASE + D)); assert.ok(b); assert.strictEqual(b[1], '2026-11-30');
-    const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[idx].url, BASE + D); assert.strictEqual(ld.itemListElement[idx].position, idx + 1);
+    const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[idx].url, BASE + D); assert.strictEqual(ld.itemListElement[idx].position, idx + 1);
     const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + D + '"'));
     assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
     const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-11-30'); assert.strictEqual(art.dateModified, '2026-11-30');
@@ -1263,9 +1265,9 @@ c('Y1 ds, canonical/og:url, sitemap 2nd from last + lastmod, tools link + ItemLi
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + KKAK);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + KKAK);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 35); assert.strictEqual(locs[locs.length - 2], BASE + KKAK);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(locs[locs.length - 3], BASE + KKAK);
   const b = sm.match(ymdRe(BASE + KKAK)); assert.ok(b); assert.strictEqual(b[1], '2026-12-01');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[29].url, BASE + KKAK); assert.strictEqual(ld.itemListElement[29].position, 30);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[29].url, BASE + KKAK); assert.strictEqual(ld.itemListElement[29].position, 30);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + KKAK + '"'));
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-12-01'); assert.strictEqual(art.dateModified, '2026-12-01');
@@ -1336,14 +1338,14 @@ c('S3 shinkoku-check: kakemochi-nencho / nencho-kekka-kakunin / gensen-checklist
 });
 
 // ---- 年の途中でバイトを辞めた学生の年末調整と確定申告（2026-12-02 追加）。Z1〜Z4 ----
-c('Z1 ds, canonical/og:url, sitemap last + lastmod, tools link + ItemList 32nd, count text, dates', () => {
+c('Z1 ds, canonical/og:url, sitemap 2nd from last + lastmod, tools link + ItemList 32nd, count text, dates', () => {
   const h = gh(YMEN); assert.strictEqual(css(h), css(rd('about/index.html')));
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + YMEN);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + YMEN);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
-  assert.strictEqual(locs.length, 35); assert.strictEqual(locs[locs.length - 1], BASE + YMEN);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(locs[locs.length - 2], BASE + YMEN);
   const b = sm.match(ymdRe(BASE + YMEN)); assert.ok(b); assert.strictEqual(b[1], '2026-12-02');
-  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 32); assert.strictEqual(ld.itemListElement[31].url, BASE + YMEN); assert.strictEqual(ld.itemListElement[31].position, 32);
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[31].url, BASE + YMEN); assert.strictEqual(ld.itemListElement[31].position, 32);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + YMEN + '"'));
   assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
   const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-12-02'); assert.strictEqual(art.dateModified, '2026-12-02');
@@ -1384,6 +1386,66 @@ c('Z4 cross links: planned internal articles; kakemochi-nencho / shinkoku-check 
   assert.ok(ss.some((x) => x.includes('辞めた日ではなく') && x.includes('最後の給与を支払った日')), 'basis is last payment date');
   assert.ok(ss.some((x) => x.includes('源泉徴収税額') && x.includes('0円') && x.includes('ありません')), 'zero withholding note');
   ['2月16日', '入力マニュアルに従って'].forEach((w) => assert.ok(!m.includes(w), 'unconfirmed ' + w));
+});
+
+// ---- 学生が医療費控除を受けるとき（2026-12-03 追加）。M1〜M4 ----
+c('M1 ds, canonical/og:url, sitemap last + lastmod, tools link + ItemList 33rd, count text, dates', () => {
+  const h = gh(IRYO); assert.strictEqual(css(h), css(rd('about/index.html')));
+  assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + IRYO);
+  assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + IRYO);
+  const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
+  assert.strictEqual(locs.length, 36); assert.strictEqual(locs[locs.length - 1], BASE + IRYO);
+  const b = sm.match(ymdRe(BASE + IRYO)); assert.ok(b); assert.strictEqual(b[1], '2026-12-03');
+  const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.numberOfItems, 33); assert.strictEqual(ld.itemListElement[32].url, BASE + IRYO); assert.strictEqual(ld.itemListElement[32].position, 33);
+  const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('href="../' + IRYO + '"'));
+  assert.ok(t.includes('全' + GUIDE_DIRS.length + '本') && t.includes('解説記事' + GUIDE_DIRS.length + '本'), 'guide count text');
+  const art = ldBlocks(h)[0]; assert.strictEqual(art.datePublished, '2026-12-03'); assert.strictEqual(art.dateModified, '2026-12-03');
+  assert.ok(h.includes('<span class="nw">公開日 2026-12-03</span> ／ <span class="nw">最終確認日 2026-12-03</span>') && h.includes('最終更新日: <span class="nw">2026-12-03</span>'));
+});
+c('M2 band, nav current, no ad / affiliate markup, FAQ == JSON-LD', () => {
+  const h = gh(IRYO); const markup = h.replace(/<style>[\s\S]*?<\/style>/, '');
+  ['links-config.js', 'px.a8.net', 'a8mat', 'rel="sponsored', 'class="pr-', 'prCards', 'ad-slot'].forEach((w) => assert.ok(!markup.includes(w), 'has ' + w));
+  const band = attr(h, /(<div class="band"[\s\S]*?<\/div>)/);
+  assert.ok(band.includes('目安です。対象：令和8年（2026年1〜12月）に医療費を支払った学生の所得税の医療費控除／最終確認日 2026-12-03<br>※当サイトのツールにはプロモーション（PR）を含みます'), 'band');
+  assert.strictEqual((attr(h, /(<nav\b[\s\S]*?<\/nav>)/).match(/aria-current="page"/g) || []).length, 1);
+  const faq = ldBlocks(h).find((x) => x['@type'] === 'FAQPage'); const sec = attr(h, /(<section class="card" id="faq"[\s\S]*?<\/section>)/);
+  const qs = [...sec.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => [plain(m[1].replace(/<wbr>/g, '')), plain(m[2])]);
+  assert.strictEqual(faq.mainEntity.length, 3); assert.deepStrictEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), qs);
+});
+c('M3 sources: nta only, planned 19 URLs; s1 table == R8 formula (No.1410 / No.1120 / No.1199); worked example', () => {
+  const h = gh(IRYO); const src = attr(stripComments(h), /(<details class="acc" id="sources">[\s\S]*?<\/details>)/);
+  const ext = [...src.matchAll(/<a\b[^>]*href="(https?:[^"]*)"/g)].map((m) => m[1]);
+  assert.strictEqual(ext.length, 19); ext.forEach((x) => assert.strictEqual(new URL(x).hostname, 'www.nta.go.jp'));
+  ['shotoku/1120.htm', 'shotoku/1120_qa.htm', 'shotoku/1122.htm', 'shotoku/1128.htm', 'shotoku/1129.htm', 'shotoku/1131.htm', 'shitsugi/shotoku/05/58.htm', 'shitsugi/shotoku/05/24.htm', 'shitsugi/shotoku/05/26.htm', 'shitsugi/shotoku/05/28.htm', 'shitsugi/shotoku/05/61.htm', 'yogo/senmon.htm', 'shotoku/1410.htm', 'shotoku/1199.htm', 'shotoku/2030.htm', 'shotoku/1900.htm', 'shotoku/1155.htm', 'keisubetsu/iryou-koujo.htm', 'shinkoku/tokushu/index.htm'].forEach((u) => assert.ok(ext.some((x) => x.endsWith(u)), 'source ' + u));
+  const s1 = attr(h, /(<section class="card" id="s1"[\s\S]*?<\/section>)/);
+  const rows = [...attr(s1, /(<tbody>[\s\S]*?<\/tbody>)/).matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td>([^<]*)<\/td>/g)].map((x) => Number(x[1].replace(/[,円]/g, ''))));
+  assert.strictEqual(rows.length, 4);
+  rows.forEach(([pay, G, floor5, T]) => {
+    const g = pay < 741000 ? 0 : pay - 740000; assert.ok(pay < 2191000);
+    assert.strictEqual(G, g, 'G ' + pay); assert.ok(G < 2000000); assert.strictEqual(floor5, Math.floor(g * 5 / 100), '5% ' + pay); assert.strictEqual(T, Math.max(0, g - 1040000), 'T ' + pay);
+  });
+  assert.ok(rows.some((r) => r[0] === 1780000 && r[3] === 0), '178 row');
+  const p = plain(s1); assert.ok(p.includes('150,000円−63,000円＝87,000円') && p.includes('220,000円から133,000円'), 'worked example');
+  assert.strictEqual(150000 - Math.floor((2000000 - 740000) * 5 / 100), 87000); assert.strictEqual(2000000 - 740000 - 1040000 - 87000, 133000);
+  const s2 = attr(h, /(<section class="card" id="s2"[\s\S]*?<\/section>)/); assert.strictEqual((s2.match(/<tr><td>/g) || []).length, 5);
+});
+c('M4 cross links: planned internal articles; shinkoku-check / furusato-onestop link to it once; hedged statements', () => {
+  const m = mainOf(gh(IRYO));
+  const hs = [...new Set([...m.matchAll(/<a\b[^>]*?\bhref="(\.\.\/[a-z0-9-]+\/)"/g)].map((x) => x[1]))];
+  assert.deepStrictEqual(hs.slice().sort(), ['../furusato-onestop/', '../gensen-todokanai/', '../kanpu-shinkoku-sumaho/']);
+  hs.forEach((x) => assert.ok(rsl(IRYO + 'index.html', x), '-> ' + x));
+  [...m.matchAll(/<a\b[^>]*?\bhref="\.\.\/[a-z0-9-]+\/"[^>]*>([^<]*)<\/a>/g)].forEach((x) => assert.ok(!/\d/.test(x[1]), 'link text has digits ' + x[1]));
+  assert.ok((m.match(/href="\.\.\/\.\.\/shinkoku-check\/"/g) || []).length >= 4, 'tool links');
+  assert.strictEqual((rd(SKC + 'index.html').match(/href="\.\.\/guides\/iryohi-kojo-gakusei\/"/g) || []).length, 1, 'shinkoku-check');
+  assert.strictEqual((mainOf(gh(ONES)).match(/href="\.\.\/iryohi-kojo-gakusei\/"/g) || []).length, 1, 'furusato-onestop');
+  const ss = sentences(gh(IRYO));
+  ss.filter((x) => x.includes('178万円以下')).forEach((x) => assert.ok(/0円/.test(x), '178 needs 0 yen: ' + x));
+  ss.filter((x) => x.includes('5%') && x.includes('10万円')).forEach((x) => assert.ok(/200万円未満|総所得金額等/.test(x), '5% condition: ' + x));
+  assert.ok(ss.some((x) => x.includes('源泉徴収税額') && x.includes('0円') && /ありません/.test(x)), 'zero withholding note');
+  assert.ok(ss.some((x) => x.includes('通常の医療費控除との選択') && x.includes('両方は受けられません')), 'self-medication is either/or');
+  ss.filter((x) => x.includes('3月15日')).forEach((x) => assert.ok(x.includes('確定申告をしなければならない人') && x.includes('令和9年3月15日（月）'), '3/15 scope: ' + x));
+  ss.filter((x) => x.includes('更正の請求') && x.includes('寄附金控除')).forEach((x) => assert.ok(x.includes('変わらない場合') || x.includes('見込額'), 'correction caveat: ' + x));
+  ['2月16日', '入力マニュアルに従って', '住民税も安く', '住民税が下が'].forEach((w) => assert.ok(!m.includes(w), 'unconfirmed ' + w));
 });
 
 console.log('pass ' + pass + ' / fail ' + fail);
