@@ -84,10 +84,10 @@ t('S06 reasons mention the No.1900 numbers', () => {
 t('S07 canonical/og:url, no ad markup, sources nta/e-Gov, FAQ == JSON-LD, fixed wording', () => {
   assert.ok(html.includes('<link rel="canonical" href="' + BASE + '">') && html.includes('<meta property="og:url" content="' + BASE + '">'));
   const markup = html.replace(/<style>[\s\S]*?<\/style>/, '');
-  ['links-config.js', 'prCards', 'px.a8.net', 'a8mat', 'rel="sponsored', 'ad-slot', 'innerHTML', 'localStorage', 'fetch(', '2月16日', '3月15日', '必ず'].forEach((w) => assert.ok(!markup.includes(w), 'has ' + w));
+  ['links-config.js', 'prCards', 'px.a8.net', 'a8mat', 'rel="sponsored', 'ad-slot', 'innerHTML', 'localStorage', 'fetch(', '2月16日', '必ず'].forEach((w) => assert.ok(!markup.includes(w), 'has ' + w));
   const ext = [...html.matchAll(/<a\b[^>]*href="(https?:[^"]*)"/g)].map((m) => new URL(m[1]).hostname);
-  assert.strictEqual(ext.length, 10); ext.forEach((h) => assert.ok(['www.nta.go.jp', 'laws.e-gov.go.jp'].includes(h), 'host ' + h));
-  ['No.1900', '20万円', '150万円', '令和8年4月1日現在法令等', '最終確認日 2026-12-02', '還付申告ができる目安', '第121条', 'No.1120', 'No.1150', 'No.1155'].forEach((w) => assert.ok(html.includes(w), 'missing ' + w));
+  assert.strictEqual(ext.length, 11); ext.forEach((h) => assert.ok(['www.nta.go.jp', 'laws.e-gov.go.jp'].includes(h), 'host ' + h));
+  ['No.1900', '20万円', '150万円', '令和8年4月1日現在法令等', '最終確認日 2026-12-03', '還付申告ができる目安', '第121条', 'No.1120', 'No.1150', 'No.1155'].forEach((w) => assert.ok(html.includes(w), 'missing ' + w));
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const faq = ld.find((x) => x['@type'] === 'FAQPage'); const sec = html.match(/<section id="faq" class="faq">([\s\S]*?)<\/section>/)[1];
   const qs = [...sec.matchAll(/<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
@@ -145,6 +145,24 @@ t('S08 page: inputs, No.1155 one-stop notes in the UI script, basis wording', ()
   assert.ok(ui.includes("'medical','donation'") && ui.includes('ワンストップ特例') && ui.includes('無効') && ui.includes('No.1155'));
   const basis = html.match(/<section id="basis">([\s\S]*?)<\/section>/)[1];
   ['No.1120', '最高200万円', '総所得金額等の5%', 'No.1150', '40%', '2,000円', '150万円の計算に入れず', 'セルフメディケーション税制', 'No.1155'].forEach((w) => assert.ok(basis.includes(w), 'basis ' + w));
+});
+// ---- S09 申告期限の表示（令和8年分 確定申告特集で 2026-12-03 に確認）。2026-12-03 追加 ----
+t('S09 deadline shown only for "required" (UI via dom-stub); no start date', () => {
+  const { load } = require(path.join(dir, '..', 'tests', 'dom-stub.js'));
+  const DL = '令和8年分の所得税の申告・納付の期限は令和9年3月15日（月）です（国税庁 令和8年分 確定申告特集）。';
+  const d = load('shinkoku-check/index.html');
+  d.type(d.$('pay'), '2000000'); d.type(d.$('unadj'), '500000');
+  assert.strictEqual(d.$('rBig').textContent, '確定申告が必要な目安'); assert.ok(d.$('rSub').textContent.includes(DL), 'required has deadline');
+  d.type(d.$('withheld'), '20000'); assert.strictEqual(d.$('rBig').textContent, '還付申告ができる目安');
+  assert.ok(!d.$('rSub').textContent.includes('3月15日') && d.$('rSub').textContent.includes('令和9年1月1日から5年間'), 'refund: no deadline');
+  d.type(d.$('withheld'), ''); d.type(d.$('unadj'), '100000'); assert.strictEqual(d.$('rBig').textContent, '確定申告は不要の目安'); assert.ok(!d.$('rSub').textContent.includes('3月15日'), 'none: no deadline');
+  const ui = html.match(/<script id="ui">([\s\S]*?)<\/script>/)[1];
+  assert.strictEqual((ui.match(/3月15日/g) || []).length, 1, 'ui once');
+  const basis = html.match(/<section id="basis">([\s\S]*?)<\/section>/)[1]; assert.ok(basis.includes('令和9年3月15日（月）') && basis.includes('開始日') && basis.includes('表示していません'), 'basis');
+  const markup = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  assert.strictEqual((markup.match(/3月15日/g) || []).length, 2, 'only ui + basis');
+  ['2月16日', '受付開始', '申告期間は'].forEach((w) => assert.ok(!markup.includes(w), 'has ' + w));
+  assert.ok(html.includes('href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/index.htm"') && html.includes('確認日 2026-12-03'), 'source');
 });
 console.log('pass ' + pass + ' / fail ' + fail);
 if (fail) process.exitCode = 1;

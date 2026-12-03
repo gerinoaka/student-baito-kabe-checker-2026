@@ -54,7 +54,7 @@
 </nav>
 <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>バイト・税金｜<wbr>大学生向け無料計算ツール・登録不要</span></p>
 <h1>確定申告が<wbr>要るかチェック<wbr>（掛け持ち学生・<wbr>令和8年分）</h1>
-<div class="band" role="note"><span>目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-02<br>※当サイトのツールにはプロモーション（PR）を含みます</span><a href="#legal" data-open="legal">免責</a></div>
+<div class="band" role="note"><span>目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-03<br>※当サイトのツールにはプロモーション（PR）を含みます</span><a href="#legal" data-open="legal">免責</a></div>
 <noscript><p class="warn">このツールはJavaScriptが必要です。有効にしてご利用ください。</p></noscript>
 </header>
 <main id="main">
@@ -119,8 +119,9 @@
 <li>寄附金控除は、その年に支出した特定寄附金の合計と、総所得金額等の40%のいずれか低い額から2,000円を引いた額です（国税庁 No.1150）。ふるさと納税の寄附もここに入ります。</li>
 <li>No.1900 の150万円の注では、医療費控除と寄附金控除は差し引く所得控除から除かれています。このツールでも、この2つは150万円の計算に入れず、税額の目安にだけ入れています。</li>
 <li>確定申告をすると、ふるさと納税のワンストップ特例の申請は無効になるため、特例を申請した分も含めて寄附金控除を申告します。ワンストップ特例を申請していない人が寄附金控除を受けるには、確定申告が必要です（国税庁 No.1155）。</li>
+<li>「確定申告が必要な目安」の結果には、令和8年分の所得税の申告・納付の期限（令和9年3月15日（月））を表示します（国税庁 令和8年分 確定申告特集で2026-12-03 に確認）。申告期間の開始日は、国税庁の案内が出ていないため表示していません。還付申告は期限とは別に、令和9年1月1日から5年間出せます（No.2030）。</li>
 <li>所得税だけの判定です。住民税の申告が必要かどうかは判定していません。</li>
-<li>確認先: 国税庁・e-Gov法令検索。<span class="nw">最終確認日 2026-12-02</span>（医療費控除・寄附金控除の追加時）。</li>
+<li>確認先: 国税庁・e-Gov法令検索。<span class="nw">最終確認日 2026-12-03</span>（申告期限の表示の追加時）。</li>
 </ul>
 </section></details>
 <details class="acc"><summary><h2>よくある質問</h2></summary>
@@ -141,6 +142,7 @@
 <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1120「医療費を支払ったとき（医療費控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
 <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1150.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1150「一定の寄附金を支払ったとき（寄附金控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
 <li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm" target="_blank" rel="noopener noreferrer">国税庁 タックスアンサー No.1155「ふるさと納税（寄附金控除）」</a>（<span class="nw">確認日 2026-12-02</span>）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/index.htm" target="_blank" rel="noopener noreferrer">国税庁「令和8年分 確定申告特集」（申告・納付の期限）</a>（<span class="nw">確認日 2026-12-03</span>）</li>
 <li><a href="https://laws.e-gov.go.jp/law/340AC0000000033" target="_blank" rel="noopener noreferrer">e-Gov法令検索 所得税法（第121条）</a>（<span class="nw">確認日 2026-12-01</span>）</li>
 </ul>
 </section></details>
@@ -279,7 +281,7 @@ function el(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined)e.
 function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
 var F=['pay','unadj','other','withheld','social','medical','donation'];
 var SUB={
- required:'国税庁 No.1900 の要件に当たり、源泉徴収された税額では足りない見込みです。確定申告の期間に確定申告をします。期間は国税庁の案内で確かめてください。',
+ required:'国税庁 No.1900 の要件に当たり、源泉徴収された税額では足りない見込みです。確定申告をします。令和8年分の所得税の申告・納付の期限は令和9年3月15日（月）です（国税庁 令和8年分 確定申告特集）。',
  refund:'源泉徴収された税額が、計算した税額より多い見込みです。還付申告をすると、差額が戻る可能性があります。還付申告は令和9年1月1日から5年間出せます（国税庁 No.2030）。',
  none:'国税庁 No.1900 の要件に当たらず、源泉徴収された税額も計算した税額を上回らない見込みです。所得税の確定申告は不要の目安です。'};
 function render(){

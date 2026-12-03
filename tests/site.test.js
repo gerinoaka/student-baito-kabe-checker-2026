@@ -1310,13 +1310,13 @@ c('Y4 cross links: planned internal articles, links to nencho-kinro-gakusei and 
 });
 
 // ---- ツール 確定申告が要るかチェック（2026-12-01 追加）。S1〜S3。判定は shinkoku-check/tests で検査 ----
-c('S1 shinkoku-check: ds == root, canonical/og:url, sitemap after gensen-checklist + lastmod (2026-12-02 medical/donation), tools tax list + ItemList 31st, count text', () => {
+c('S1 shinkoku-check: ds == root, canonical/og:url, sitemap after gensen-checklist + lastmod (2026-12-03 filing deadline), tools tax list + ItemList 31st, count text', () => {
   const h = rd(SKC + 'index.html'); assert.strictEqual(css(h), css(rd('index.html')));
   assert.strictEqual(attr(h, /<link rel="canonical" href="([^"]*)"/), BASE + SKC);
   assert.strictEqual(attr(h, /<meta property="og:url" content="([^"]*)"/), BASE + SKC);
   const sm = rd('sitemap.xml'); const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((x) => x[1]);
   assert.strictEqual(locs[locs.indexOf(BASE + GCL) + 1], BASE + SKC);
-  const b = sm.match(new RegExp('<loc>' + (BASE + SKC).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-12-02');
+  const b = sm.match(new RegExp('<loc>' + (BASE + SKC).replace(/[.\/]/g, '\\$&') + '</loc>\\s*<lastmod>([^<]*)</lastmod>')); assert.ok(b); assert.strictEqual(b[1], '2026-12-03');
   const ld = ldBlocks(rd('tools/index.html'))[0].mainEntity; assert.strictEqual(ld.itemListElement[30].url, BASE + SKC); assert.strictEqual(ld.itemListElement[30].position, 31);
   const t = stripComments(rd('tools/index.html')); assert.ok(t.includes('計算ツール' + TOOL_DIRS.length + '本'), 'tool count text');
   const tax = attr(t, /(<section class="card" id="cat-tax"[\s\S]*?<\/section>)/); assert.ok(tax.includes('href="../' + SKC + '"'), 'in tax list');
@@ -1329,12 +1329,13 @@ c('S2 shinkoku-check: no PR / affiliate / ad markup, footer, nav, rel aside reso
   assert.ok(h.includes('<a href="./" aria-current="page">確定申告チェック</a>'));
   const aside = h.match(/<aside class="rel"[\s\S]*?<\/aside>/)[0]; [...aside.matchAll(/<a href="([^"]*)"/g)].forEach((x) => assert.ok(resolves(SKC + 'index.html', x[1]), x[1]));
   [...h.matchAll(/<a\b[^>]*href="(\.\.\/[^"#]*)"/g)].forEach((x) => assert.ok(resolves(SKC + 'index.html', x[1]), x[1]));
-  assert.ok(h.includes('目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-02<br>※当サイトのツールにはプロモーション（PR）を含みます'));
+  assert.ok(h.includes('目安です。対象：令和8年分（2026年1〜12月の給与）の確定申告／最終確認日 2026-12-03<br>※当サイトのツールにはプロモーション（PR）を含みます'));
 });
-c('S3 shinkoku-check: kakemochi-nencho / nencho-kekka-kakunin / gensen-checklist link to it once; no unconfirmed filing-period dates', () => {
+c('S3 shinkoku-check: kakemochi-nencho / nencho-kekka-kakunin / gensen-checklist link to it once; only the confirmed deadline, no filing-period start date', () => {
   ['guides/kakemochi-nencho/', KKAK].forEach((g) => assert.strictEqual((mainOf(gh(g)).match(/href="\.\.\/\.\.\/shinkoku-check\/"/g) || []).length, 1, g));
   assert.strictEqual((rd(GCL + 'index.html').match(/href="\.\.\/shinkoku-check\/"/g) || []).length, 1, 'gensen-checklist');
-  const h = rd(SKC + 'index.html'); ['2月16日', '3月15日', '令和9年3月'].forEach((w) => assert.ok(!h.includes(w), 'has ' + w));
+  const h = rd(SKC + 'index.html'); ['2月16日', '受付開始'].forEach((w) => assert.ok(!h.includes(w), 'has ' + w));
+  [...h.matchAll(/令和9年3月[^。<']*/g)].forEach((m) => assert.ok(m[0].startsWith('令和9年3月15日（月）'), 'deadline form ' + m[0]));
 });
 
 // ---- 年の途中でバイトを辞めた学生の年末調整と確定申告（2026-12-02 追加）。Z1〜Z4 ----
